@@ -1,0 +1,41 @@
+[project]
+name = "sbrt-longiseg"
+version = "0.1.0"
+description = "Interactive longitudinal neural networks to detect and contour lung tumours for SBRT, built on LongiSeg."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Yannick Kirchhoff" },
+]
+dependencies = [
+    "longiseg @ git+https://github.com/MIC-DKFZ/LongiSeg.git@v1.0.1",
+    "batchgenerators>=0.25.1",
+    "connected-components-3d>=3.12",
+    "huggingface_hub>=0.23",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-image>=0.19.3",
+    "SimpleITK>=2.2.1",
+    "torch>=2.12",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+sbrt_download = "sbrt_longiseg.download:download_entry_point"
+sbrt_align = "sbrt_longiseg.preparation.align:align_entry_point"
+sbrt_make_centroids = "sbrt_longiseg.preparation.centroids:make_centroids_entry_point"
+sbrt_convert_clicks = "sbrt_longiseg.preparation.centroids:convert_clicks_entry_point"
+sbrt_train = "sbrt_longiseg.train:run_training_entry"
+sbrt_predict = "sbrt_longiseg.inference.predict:predict_entry_point"
+sbrt_evaluate = "sbrt_longiseg.evaluate:evaluate_entry_point"
+
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sbrt_longiseg"]

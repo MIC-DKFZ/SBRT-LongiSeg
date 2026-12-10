@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.ipynb_checkpoints/
+
+# data, models and results should not be committed
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.pth
+*.npz
+*.b2nd
+*.zip
